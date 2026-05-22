@@ -11,7 +11,7 @@ maksymalnaWysokosc = 3400
 iteracje = 0
 IloscZrobionychMisji = 0
 pitch = 0
-money=1000000
+money=1500
 plane = 0
 level = 0
 damage=20
@@ -41,7 +41,7 @@ def staty():
     print("Zdrowie:", health)
 
 
-listaMisji=[f'Misja 1 : Pozostań na wysokośći ponad Y3000', f'Misja 2 : Ulepsz silnik do poziomu 3', f'Misja 3 : Ulepsz pancerz do poziomu 3', f'Misja 4 : Ulepsz silnik do poziomu {speedL+1}']
+listaMisji=[f'Misja 1 : Pozostań na wysokośći ponad Y3000', f'Misja 2 : Ulepsz silnik do poziomu 3', f'Misja 3 : Ulepsz pancerz do poziomu 3', f'Misja 4 : Poleć mniej niż 100 metrów nad ziemią bez rozbicia się']
 nagrodaMisji = 3000
 numerMisji = 0
 def sprawdzCzyMisjaZrobiona():
@@ -62,10 +62,12 @@ def sprawdzCzyMisjaZrobiona():
             IloscZrobionychMisji += 1
             numerMisji += 1
     elif numerMisji == 3:
-        if speedL >= speedL+1:
-            print(f"Ukończyłeś misję: Ulepsz silnik do poziomu {speedL+1}")
+        if Y < 100:
+            print("Ukończyłeś misję: Poleć mniej niż 100 metrów nad ziemią bez rozbicia się")
             IloscZrobionychMisji += 1
             numerMisji += 1
+    elif numerMisji >= len(listaMisji):
+        print("Ukończyłeś wszystkie misje! Gratulacje!")
 
 
 
@@ -142,7 +144,20 @@ def poradnik():
     clear()
     print(f"Poradnik do gry:\n\nTwoim zadaniem jest bezpiecznie dolecieć do celu, który znajduje się {lenght} km od Ciebie. Musisz zarządzać swoim samolotem, ulepszać go i unikać zagrożeń, aby osiągnąć sukces.\n\n1. Zarządzanie prędkością: Używaj Throttle, aby kontrolować prędkość swojego samolotu. Pamiętaj, że zbyt wysoka prędkość może prowadzić do rozbicia, a zbyt niska może spowodować utratę kontroli.\n\n2. Ulepszanie samolotu: Inwestuj w ulepszenia silnika i pancerza, aby zwiększyć swoje szanse na przetrwanie i dotarcie do celu.\n\n3. Unikanie zagrożeń: Bądź czujny na ataki przeciwników i staraj się naprawiać swój samolot, aby nie stracić zdrowia.\n\n4. Wykonywanie misji: Ukończenie misji pozwoli Ci zdobyć dodatkowe pieniądze, które możesz przeznaczyć na ulepszenia.\n\nPowodzenia w grze!")
     print("Ustaw długość trasy (w km): ")
-    lenght = int(input(f'Dla Nie zdecydowanych : [Łatwe-500, Normalne-2400, Exstrymalne-5000]  '))
+    user_input = input('Dla Nie zdecydoowanych : [Łatwe-500, Normalne-2400, Exstrymalne-5000]  ')
+    try:
+        lenght = int(user_input)    
+    except ValueError:
+        s = user_input.strip().lower()
+        if s in ("łatwe", "latwe"):
+            lenght = 500    
+        elif s == "normalne":
+            lenght = 2400
+        elif s in ("ekstremalne", "ekstrymalne"):
+            lenght = 5000
+        else:
+            print("Nieprawidłowy wybór, ustawiono na Normalne (2400 km).")
+            lenght = 2400
 
     print("Wybierz samolot: \n1. Samolot 1 (Szybki, ale słaby pancerz) \n2. Samolot 2 (Zbalansowany) \n3. Samolot 3 (Wolny, ale mocny pancerz)")
     plane = input("Wybierz samolot (1, 2, 3): ")
@@ -155,6 +170,10 @@ def poradnik():
     elif plane == "3":
         speedL = 1
         armorL = 2
+    else:
+        print("Nieprawidłowy wybór, ustawiono na Samolot 2 (Zbalansowany).")
+        speedL = 1
+        armorL = 1
 
     input("\nNaciśnij Enter, aby rozpocząć grę...")
 
